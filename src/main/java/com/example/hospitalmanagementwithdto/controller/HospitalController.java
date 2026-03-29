@@ -21,7 +21,7 @@ public class HospitalController {
         this.service = service;
     }
 
-    // ── Doctors ──────────────────────────────────────
+    //Doctors
     @Operation(summary = "Add a new doctor")
     @PostMapping("/doctor")
     public DoctorDTO addDoctor(@RequestBody DoctorDTO dto) {
@@ -40,7 +40,7 @@ public class HospitalController {
         return service.getDoctorById(id);
     }
 
-    // ── Patients ─────────────────────────────────────
+    // Patients
     @Operation(summary = "Add a new patient")
     @PostMapping("/patient")
     public PatientDTO addPatient(@RequestBody PatientDTO dto) {
@@ -53,7 +53,7 @@ public class HospitalController {
         return service.getAllPatients();
     }
 
-    // ── Appointments ──────────────────────────────────
+    // Appointments
     @Operation(summary = "Create an appointment")
     @PostMapping("/appointment")
     public void createAppointment(@RequestBody AppointmentDTO dto) {
@@ -72,7 +72,7 @@ public class HospitalController {
         service.updateAppointment(id, status);
     }
 
-    // ── Medical Records ───────────────────────────────
+    //  Medical Records
     @Operation(summary = "Create a medical record")
     @PostMapping("/medical-record")
     public void createRecord(@RequestBody MedicalRecordDTO dto) {
@@ -85,7 +85,7 @@ public class HospitalController {
         return service.getAllRecords();
     }
 
-    // ── Delete ────────────────────────────────────────
+    //Delete
     @Operation(summary = "Delete a patient")
     @DeleteMapping("/patient/{id}")
     public void delete(@PathVariable Long id) {
