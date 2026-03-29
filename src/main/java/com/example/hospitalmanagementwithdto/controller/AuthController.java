@@ -1,6 +1,8 @@
 package com.example.hospitalmanagementwithdto.controller;
 
 import com.example.hospitalmanagementwithdto.jwt.JwtUtil;
+import io.swagger.v3.oas.annotations.Operation;
+import io.swagger.v3.oas.annotations.tags.Tag;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.security.authentication.AuthenticationManager;
@@ -9,11 +11,11 @@ import org.springframework.security.authentication.UsernamePasswordAuthenticatio
 import org.springframework.security.core.userdetails.UserDetails;
 import org.springframework.security.core.userdetails.UserDetailsService;
 import org.springframework.web.bind.annotation.*;
-
 import java.util.Map;
 
 @RestController
 @RequestMapping("/api/auth")
+@Tag(name = "Authentication", description = "Login and get JWT token")
 public class AuthController {
 
     private final AuthenticationManager authenticationManager;
@@ -28,10 +30,10 @@ public class AuthController {
         this.jwtUtil = jwtUtil;
     }
 
+    @Operation(summary = "Login and get JWT token")
     @PostMapping("/login")
     public ResponseEntity<?> login(@RequestBody Map<String, String> request) {
         try {
-            // ── 1. Authenticate username & password ───
             authenticationManager.authenticate(
                     new UsernamePasswordAuthenticationToken(
                             request.get("username"),
@@ -39,14 +41,11 @@ public class AuthController {
                     )
             );
 
-            // ── 2. Load user details ──────────────────
             UserDetails userDetails = userDetailsService
                     .loadUserByUsername(request.get("username"));
 
-            // ── 3. Generate JWT token ─────────────────
             String token = jwtUtil.generateToken(userDetails);
 
-            // ── 4. Return token ───────────────────────
             return ResponseEntity.ok(Map.of(
                     "token", token,
                     "username", userDetails.getUsername(),
